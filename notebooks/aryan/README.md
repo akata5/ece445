@@ -16,3 +16,9 @@ We considered using ultrasound to measure debris height. Leaf shape, position an
 [report]: ../../ECE_445_Final_Report_Team_15.docx
 [slides]: ../../ECE%20445%20Presentation.pptx
 [demo]: ../../ECE%20445%20demo%20printout.docx
+
+# 2026-09-14 (week of) - Proposal and sensing method
+
+For the proposal, we had to pick sensors for rain at the gutter and runoff in the downspout.
+
+In our proposal we paired a DFRobot SEN0121 precipitation sensor with a SEN0217 inline Hall-effect flow sensor. We would count pulses from the rotor as water passed through it. That choice meant adding a dedicated 5 V boost supply and interfacing the pulse output to the ESP32’s 3.3 V inputs. We planned to power the outdoor node with a protected 18650 cell, supplement it with solar charging and send readings over Wi-Fi. Our question for review was whether a flow-rate measurement justified putting a moving part in the runoff path. [Proposal, §§1–2 and references][proposal] · [Final report, Table 4][report]
