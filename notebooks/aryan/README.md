@@ -22,3 +22,9 @@ We considered using ultrasound to measure debris height. Leaf shape, position an
 For the proposal, we had to pick sensors for rain at the gutter and runoff in the downspout.
 
 In our proposal we paired a DFRobot SEN0121 precipitation sensor with a SEN0217 inline Hall-effect flow sensor. We would count pulses from the rotor as water passed through it. That choice meant adding a dedicated 5 V boost supply and interfacing the pulse output to the ESP32’s 3.3 V inputs. We planned to power the outdoor node with a protected 18650 cell, supplement it with solar charging and send readings over Wi-Fi. Our question for review was whether a flow-rate measurement justified putting a moving part in the runoff path. [Proposal, §§1–2 and references][proposal] · [Final report, Table 4][report]
+
+# 2026-09-25 - Team responsibilities
+
+We used the contract to divide up the work and agree on how to review changes.
+
+Nyle, Eric and I signed our contract on September 25. My responsibilities were ESP32 firmware, rain/flow logic, Wi-Fi alerts, sleep/wake behavior and integration debugging. Nyle focused on charging and regulation, and Eric on sensors and the test fixture. We agreed to share schematics and code and get a second review for major changes. By October, our design schedule also listed me for power bring-up, PCB review and power verification. [Team contract, roles and signatures][contract] · [Design document, §3.2][design]
