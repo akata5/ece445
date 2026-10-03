@@ -28,3 +28,17 @@ In our proposal we paired a DFRobot SEN0121 precipitation sensor with a SEN0217 
 We used the contract to divide up the work and agree on how to review changes.
 
 Nyle, Eric and I signed our contract on September 25. My responsibilities were ESP32 firmware, rain/flow logic, Wi-Fi alerts, sleep/wake behavior and integration debugging. Nyle focused on charging and regulation, and Eric on sensors and the test fixture. We agreed to share schematics and code and get a second review for major changes. By October, our design schedule also listed me for power bring-up, PCB review and power verification. [Team contract, roles and signatures][contract] · [Design document, §3.2][design]
+
+# 2026-10-02 - Replacing the flow meter and setting power targets
+
+We wanted a simpler way to distinguish a wet downspout from a dry one.
+
+After our instructor’s feedback, we specified two electrodes on an insulating carrier, about 5 mm apart, positioned to intercept runoff along the wall. Insulation matters because a metal downspout could otherwise bridge the gap when dry. This change eliminated the rotor, the TPS61240 flow-sensor supply and its pulse-level divider. Figure 1 shows the revised probe. [Design document, §§1–2][design] · [Final report, §§2.1–2.2][report]
+
+![Two electrodes and the ADC input circuit](probe.png)
+
+*Figure 1. Conductivity probe circuit, reproduced from final report Figure 3.*
+
+**Equation 1.** With the excitation GPIO high, the same steady-state current flows through the series resistor, water path and pull-down. Thus I = 3.3 V / (Rₛ + Rw + Rₚ), and the ADC node measures I × Rₚ. With Rₛ = Rₚ = 100 kΩ, we expect 1.65 V for a short, 1.10 V for 100 kΩ of water resistance, and 0.275 V for 1 MΩ. An open gap approaches 0 V. That range is why we needed to calibrate the wet threshold in our fixture. [Final report, Eq. 2][report]
+
+**Power decision.** The MCP73871 shares available input between the load and cell. The TPS63031 regulates its output to 3.3 V as the input moves above or below that voltage. We targeted a rail within ±5% (3.135–3.465 V) and positive charge current with sufficient input power. We later tested battery-only and current-limited operation. [Design document][design] · [Presentation, fixture verification plan][slides]
