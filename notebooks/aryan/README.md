@@ -42,3 +42,15 @@ After our instructor’s feedback, we specified two electrodes on an insulating 
 **Equation 1.** With the excitation GPIO high, the same steady-state current flows through the series resistor, water path and pull-down. Thus I = 3.3 V / (Rₛ + Rw + Rₚ), and the ADC node measures I × Rₚ. With Rₛ = Rₚ = 100 kΩ, we expect 1.65 V for a short, 1.10 V for 100 kΩ of water resistance, and 0.275 V for 1 MΩ. An open gap approaches 0 V. That range is why we needed to calibrate the wet threshold in our fixture. [Final report, Eq. 2][report]
 
 **Power decision.** The MCP73871 shares available input between the load and cell. The TPS63031 regulates its output to 3.3 V as the input moves above or below that voltage. We targeted a rail within ±5% (3.135–3.465 V) and positive charge current with sufficient input power. We later tested battery-only and current-limited operation. [Design document][design] · [Presentation, fixture verification plan][slides]
+
+# 2026-10-07 - Design review and PCB fabrication package
+
+I wanted to check which parts we had actually specified for fabrication.
+
+Our design review was scheduled for 9:00 a.m. in room 2070. We exported the Gerbers at 3:01 p.m. that afternoon. The 15-file package includes front and back copper, masks, paste, silkscreen, board outline, drill data, BOM, placements and an IPC netlist. We listed the board in PCBWay Round 2. I have the export timestamp but no order timestamp. The BOM lists U1 as MCP73871-2AA, U2 as TPS63031DSK and U3 as ESP32-WROOM-32UE. We named a WROOM-32E in the design documents. I’d need the board marking or an assembly record to identify which module we fitted. [Fabrication package](../../gutter.kicad_pcb%20%281%29.zip) · [KiCad schematic](../../gutter%20%281%29.kicad_sch) · [KiCad board](../../gutter%20%283%29.kicad_pcb) · [Final report, Table 4][report]
+
+![Solar input, charge controller and regulator schematic](power.png)
+
+*Figure 2. Power schematic used in the presentation, reproduced from final report Figure 5.*
+
+**Equation 2.** The VPCC divider in Figure 2 scales the input voltage to the charger’s 1.23 V control threshold. Solving 1.23 V = Vin × R2 / (R1 + R2) gives Vin = 1.23 V × (R1 + R2) / R2. The archived BOM lists 250 kΩ and 100 kΩ for R1 and R2, giving a nominal 4.305 V threshold. As the source sags, reducing charge current leaves more current available to the load. The input capacitor supports short load steps as the ESP32 wakes. [Final report, §2.4 and Eq. 3][report] · [Fabrication BOM](../../gutter.kicad_pcb%20%281%29.zip)
