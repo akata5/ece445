@@ -54,3 +54,9 @@ Our design review was scheduled for 9:00 a.m. in room 2070. We exported the Gerb
 *Figure 2. Power schematic used in the presentation, reproduced from final report Figure 5.*
 
 **Equation 2.** The VPCC divider in Figure 2 scales the input voltage to the charger’s 1.23 V control threshold. Solving 1.23 V = Vin × R2 / (R1 + R2) gives Vin = 1.23 V × (R1 + R2) / R2. The archived BOM lists 250 kΩ and 100 kΩ for R1 and R2, giving a nominal 4.305 V threshold. As the source sags, reducing charge current leaves more current available to the load. The input capacitor supports short load steps as the ESP32 wakes. [Final report, §2.4 and Eq. 3][report] · [Fabrication BOM](../../gutter.kicad_pcb%20%281%29.zip)
+
+# 2026-10-14 - Breadboard demonstration
+
+We wanted to see each channel respond to water on its own before combining the readings to infer a blockage.
+
+Our breadboard demonstration was scheduled for 9:00 a.m. in room 2070. We checked the downspout probe dry and in contact with water. The exposed sensor responded when wetted. The later demo sheet describes dripping water on the precipitation sensor and dipping the probes, then observing each channel on the website. I don’t have ADC counts, water conductivity or a trial tally for the October check. The dated traces appear in the December 4 entry. [Final report, Table 4][report] · [Demo verification sheet][demo]
