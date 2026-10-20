@@ -60,3 +60,9 @@ Our design review was scheduled for 9:00 a.m. in room 2070. We exported the Gerb
 We wanted to see each channel respond to water on its own before combining the readings to infer a blockage.
 
 Our breadboard demonstration was scheduled for 9:00 a.m. in room 2070. We checked the downspout probe dry and in contact with water. The exposed sensor responded when wetted. The later demo sheet describes dripping water on the precipitation sensor and dipping the probes, then observing each channel on the website. I don’t have ADC counts, water conductivity or a trial tally for the October check. The dated traces appear in the December 4 entry. [Final report, Table 4][report] · [Demo verification sheet][demo]
+
+# 2026-10-19 to 2026-11-30 - Diagnosing the charging fault
+
+We needed to find out why the board could run while the cell failed to charge.
+
+When we brought up the board, the charge indicator stayed dark and the cell failed to charge. We re-soldered the charger circuitry. The LED came on, and the battery voltage started climbing on the dashboard. That narrowed the fault to the charger area. We suspected a joint around the MCP73871, but we never identified a particular pin in the report. Power bring-up was my assignment. The report gives the repair window without naming who did the soldering. [Final report, §3.2 and Table 4][report] · [Design document, §3.2][design]
