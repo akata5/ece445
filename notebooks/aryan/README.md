@@ -66,3 +66,9 @@ Our breadboard demonstration was scheduled for 9:00 a.m. in room 2070. We checke
 We needed to find out why the board could run while the cell failed to charge.
 
 When we brought up the board, the charge indicator stayed dark and the cell failed to charge. We re-soldered the charger circuitry. The LED came on, and the battery voltage started climbing on the dashboard. That narrowed the fault to the charger area. We suspected a joint around the MCP73871, but we never identified a particular pin in the report. Power bring-up was my assignment. The report gives the repair window without naming who did the soldering. [Final report, §3.2 and Table 4][report] · [Design document, §3.2][design]
+
+# 2026-11-04 - Progress demo and later mock-demo preparation
+
+For the demo, we needed a way to tell where a failure started. Did the sensor respond? Did the website classify it correctly? Did the board stay powered through the upload?
+
+Our progress demo was scheduled for 9:30 a.m. in room 2070. We recorded our later mock-demo preparation in the week of November 16. Our demo procedure called for dripping water on the rain sensor, dipping the downspout probe, checking website updates, and running first on battery and then with a current-limited 5 V source. If the ESP32 kept uploading, we knew it was still running. To check the ±5% voltage target, we would also need to probe the 3.3 V rail during an upload. We didn’t list oscilloscope or rail-measurement settings on the sheet. [Final report, Table 4][report] · [Demo sheet][demo]
