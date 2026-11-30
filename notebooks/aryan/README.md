@@ -72,3 +72,19 @@ When we brought up the board, the charge indicator stayed dark and the cell fail
 For the demo, we needed a way to tell where a failure started. Did the sensor respond? Did the website classify it correctly? Did the board stay powered through the upload?
 
 Our progress demo was scheduled for 9:30 a.m. in room 2070. We recorded our later mock-demo preparation in the week of November 16. Our demo procedure called for dripping water on the rain sensor, dipping the downspout probe, checking website updates, and running first on battery and then with a current-limited 5 V source. If the ESP32 kept uploading, we knew it was still running. To check the ±5% voltage target, we would also need to probe the 3.3 V rail during an upload. We didn’t list oscilloscope or rail-measurement settings on the sheet. [Final report, Table 4][report] · [Demo sheet][demo]
+
+# 2026-11-30 (week of) - Integrating the dashboard
+
+We wanted the dashboard to recognize drainage even if the probe only saw runoff intermittently.
+
+We integrated the ESP32, ThingSpeak and GutterGuard. The device sampled about every 5 s and uploaded about every 15 s. The website evaluated distinct cloud readings. Three consecutive rain readings ≥2500 ADC counts opened the runoff check. Three or more readings ≥1000 counts among ten probe samples indicated runoff. Fewer than three with rain persisting indicated a possible obstruction. A rain reading below 2500 cancelled the evaluation. Figure 3 shows the upload path and Figure 4 the displayed state. [Final report, §2.3 and Table 4][report]
+
+![Node and external communications path](architecture.png)
+
+*Figure 3. Sensing, power and telemetry paths, from final report Figure 1.*
+
+![GutterGuard dashboard with sensor and battery telemetry](dashboard.png)
+
+*Figure 4. Dashboard showing the last known state and delayed-data indication, from final report Figure 4.*
+
+**Timing check.** At our nominal upload interval, we would see the third qualifying cloud entry about 30 s after the first. Our original rain-detection target was 10 s. I can use the dashboard to check that an upload arrived, but I’d need timestamps from the ESP32 to check when it woke and went back to sleep. [Design document, §1.3][design] · [Final report, §§2.3 and 3.1][report]
