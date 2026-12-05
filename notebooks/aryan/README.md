@@ -88,3 +88,27 @@ We integrated the ESP32, ThingSpeak and GutterGuard. The device sampled about ev
 *Figure 4. Dashboard showing the last known state and delayed-data indication, from final report Figure 4.*
 
 **Timing check.** At our nominal upload interval, we would see the third qualifying cloud entry about 30 s after the first. Our original rain-detection target was 10 s. I can use the dashboard to check that an upload arrived, but I’d need timestamps from the ESP32 to check when it woke and went back to sleep. [Design document, §1.3][design] · [Final report, §§2.3 and 3.1][report]
+
+# 2026-12-04 - Final demonstration and bench verification
+
+Our final demonstration was scheduled for 11:00 a.m. in room 2070. The December 4 measurements below include readings collected later that afternoon. We wanted to compare wet ADC levels with the implemented thresholds and observe battery behavior as input power changes.
+
+In Figure 5 both dry channels sit near zero. The wetted probe reaches about 1030–1290 counts. At the low end we had only about 30 counts of margin above our 1000-count cutoff. The precipitation channel reaches about 3200–4095 counts, above its 2500-count threshold and at times near full scale. If we repeat this test, I’d record water conductivity and how much moisture remained between trials. [Final report, §3.1 and Fig. 6][report]
+
+![December 4 probe and precipitation ADC traces](sensor-traces.png)
+
+*Figure 5. Probe (left) and precipitation (right) in raw ADC counts, from final report Figure 6.*
+
+**Power setup and results.** We substituted a current-limited 5 V DC supply at the solar input, with the protected cell connected and the ESP32 running. We recorded the supply settings and battery trends below. Our telemetry plot is dated December 4, but we didn’t list a time for each setting. [Final report, §3.2 and Table 1][report] · [Presentation, power results][slides]
+
+| Supply limit | ESP32 observation | Battery observation |
+| --- | --- | --- |
+| 0 mA | Stable | Discharging |
+| 100 mA | Stable | Charging slowly |
+| 500 mA | Stable | Charging |
+
+Figure 6 shows battery voltage climbing from about 2.95 V to nearly 3.50 V, then falling toward 3.10 V. The report describes sufficient solar input from 16:00 to 17:15, followed by disconnection. Its current-limit table describes a bench supply. I can’t match individual points on that trace to our bench-supply settings. [Final report, §3.2 and Fig. 7][report]
+
+![Battery voltage rising with input power, then falling after disconnection](battery.png)
+
+*Figure 6. December 4 battery-voltage telemetry, from final report Figure 7.*
