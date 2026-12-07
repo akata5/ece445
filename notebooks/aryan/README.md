@@ -112,3 +112,29 @@ Figure 6 shows battery voltage climbing from about 2.95 V to nearly 3.50 V, then
 ![Battery voltage rising with input power, then falling after disconnection](battery.png)
 
 *Figure 6. December 4 battery-voltage telemetry, from final report Figure 7.*
+
+# 2026-12-07 - Final presentation and verification results
+
+For the presentation, we went back to our original targets. The wet/dry trial counts were straightforward. Sleep timing and rail voltage were harder to pin down from the measurements we kept.
+
+Our final presentation was scheduled for 3:40 p.m. in room 2074. The final paper was due December 9. We summarized our verification in Tables 5 and 6. For a repeat build, I’d want to keep the readings from each trial alongside our totals. [Final report, §§3, 5–6][report]
+
+| Check | What we reported |
+| --- | --- |
+| Rain sensor and probe | 10/10 sprays and 10/10 dips detected, with no dry false positives reported |
+| Drainage decision | 10/10 normal and 10/10 possible-clog decisions |
+| Alert and sleep | Cloud and website updated consistently |
+| Supply rail | ESP32 remained running under the tested conditions |
+| Charge and endurance | Meter reading of 200 mA with adequate input. Over 24 h of battery-only uploads |
+| Temperature and enclosure | Hours of operation without observed overheating. Interior stayed dry after a splash test |
+
+**Our proposed field test.** We want to install the detector on a real gutter and compare classifications with observed drainage during light rain and after rain stops. I’d record the sensor position, rain exposure, raw readings and observed drainage together. A sheltered rain sensor can miss an event, while residual wetness can keep a runoff evaluation open after the rain ends. We spent $58.29 on parts including spares, excluding shipping. We estimated 120 hours per person from our schedule. [Final report, §§4 and 6][report]
+
+## Technical references
+
+I’ve linked our proposal, design document, presentation, demo sheet and final report alongside the entries they support. We cited these component sources for our sensing and power decisions.
+
+- DFRobot, *Gravity Analog Steam & Water Sensor*, SEN0121. [Product documentation](https://www.dfrobot.com/product-798.html)
+- Espressif Systems, *ESP32-WROOM-32E & ESP32-WROOM-32UE Datasheet*. [Final report, ref. 5][report]
+- Microchip Technology, *MCP73871 Stand-Alone System Load Sharing and Li-Ion/Li-Polymer Battery Charge Management Controller*, DS20002090F. [Final report, ref. 6][report]
+- Texas Instruments, *TPS6303x High Efficiency Single Inductor Buck-Boost Converter With 1-A Switches*. [Datasheet](https://www.ti.com/lit/ds/symlink/tps63031.pdf)
